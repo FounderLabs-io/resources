@@ -26,6 +26,7 @@ Links curated from the [Founder Labs community](https://founderlabs.io/community
 - [vstorm-co/agenticos](https://github.com/vstorm-co/agenticos) — Self-hosted, Apache-2.0 platform for building, running and governing company AI agents with shared chat, RAG, skills, browser, MCP, budgets and approvals. *Why it matters:* A self-hosted option for teams weighing an alternative to ChatGPT Enterprise, with control over agent costs and access.
 - [experientiallabs/experiential](https://github.com/experientiallabs/experiential) — Open source OpenAI-compatible gateway that routes hosted, BYOK, and local models, with spend controls and traffic-based model routing. *Why it matters:* Could cut inference costs by learning from your traffic and recommending cheaper or better models, without markup.
 - [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) — Runs Claude Code agents as phone testers on GitHub's free runners, driving iOS Simulators and Android emulators to find broken flows and layout bugs. *Why it matters:* Could replace scripted mobile QA with bug reports and screenshots; you pay only for model usage, not device time.
+- [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd/tree/main) — A coding-agent skill that forces action-first, numbered, concise replies with no preamble, recaps, or closers. Installs as a Claude plugin. *Why it matters:* Cuts rambling agent output so founders can act on answers faster and spend less time parsing replies.
 
 ## Product & Validation
 
