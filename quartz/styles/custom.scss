@@ -173,6 +173,7 @@ strong {
 // the article's 68ch.
 .page > #quartz-body > footer.fl-footer {
   max-width: var(--fl-measure);
+  min-width: 0; // base.scss sets min-width: 100% on footer, which beat the max-width
 }
 @media all and ($desktop) {
   .page > #quartz-body:has(> .sidebar.right:empty) > footer.fl-footer {

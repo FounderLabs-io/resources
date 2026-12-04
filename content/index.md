@@ -24,7 +24,7 @@ Field-tested guides for bootstrapped founders going from idea to their first $5k
 
 The [[Suggested Tools]] page lists the tools behind these guides, from mind mapping to interview transcripts.
 
-There's also a weekly digest of [[Curated Bookmarks]]: useful links shared by the Founder Labs community.
+There's also a weekly digest of [[Curated Bookmarks]]: useful links shared by the FounderLabs community.
 
 **Coming soon:** corporate structure and equity, funding, prioritization, Demo-Sell-Build, a financial reality calculator, market evaluation, interview tracking, persist-or-pivot decisions, a weekly commitment template, R/ICE, a funnel diagnostic worksheet, pricing, and a few mental models.
 

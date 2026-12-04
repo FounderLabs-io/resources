@@ -8,7 +8,7 @@ Tools and reads worth a founder's time, picked each week by [FounderLabs](https:
 
 New links are collected into a weekly digest. Subscribe via [RSS](https://resources.founderlabs.io/index.xml).
 
-## Latest: [Nov 30 – Dec 6, 2026](bookmarks/2026-11-30)
+## Latest: [Nov 30 – Dec 6, 2026 (so far)](bookmarks/2026-11-30)
 
 4 links this week, all AI & Agents.
 
@@ -25,10 +25,10 @@ New links are collected into a weekly digest. Subscribe via [RSS](https://resour
 
 ## Archive
 
-- [Nov 30 – Dec 6, 2026](bookmarks/2026-11-30) · 4 links · AI & Agents
-- [Nov 9–15, 2026](bookmarks/2026-11-09) · 2 links · AI & Agents
-- [Nov 2–8, 2026](bookmarks/2026-11-02) · 3 links · AI & Agents, Engineering
-- [Oct 26 – Nov 1, 2026](bookmarks/2026-10-26) · 12 links · AI & Agents, Product & Validation, Tools & Productivity
-- [Oct 19–25, 2026](bookmarks/2026-10-19) · 6 links · AI & Agents, Engineering, Tools & Productivity
+- [Nov 30 – Dec 6, 2026](bookmarks/2026-11-30) · 4 links · AI & Agents
+- [Nov 9–15, 2026](bookmarks/2026-11-09) · 2 links · AI & Agents
+- [Nov 2–8, 2026](bookmarks/2026-11-02) · 3 links · AI & Agents, Engineering
+- [Oct 26 – Nov 1, 2026](bookmarks/2026-10-26) · 12 links · AI & Agents, Product & Validation, Tools & Productivity
+- [Oct 19–25, 2026](bookmarks/2026-10-19) · 6 links · AI & Agents, Engineering, Tools & Productivity
 
 [All weeks](bookmarks/)
