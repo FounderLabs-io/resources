@@ -1,6 +1,7 @@
 ---
 title: Customer Avatars
 publish: true
+description: "Use this before you build anything, when you are pre-PMF, or when you keep launching to crickets."
 ---
 **When to use this:** Before you build anything, when you're pre-PMF, or when you keep launching to crickets. OR, when your marketing is falling flat even after you have 10+ paying customers and have interviewed them.
 
@@ -375,3 +376,7 @@ This visualization helps you identify:
 > Thinking WAY into the future, this is also a great way to partner, get strategic investment, and/or get acquired.  [Read more about that here](https://writings.founderlabs.io/p/how-to-partner-for-more-sales-and) (but not too long, you have work to do to get there!).
 
 Map this out by hand or digitally. Update it as you learn more. Reference it when making marketing and distribution decisions.
+
+---
+
+**Next:** [[Self-Selection]]

@@ -1,6 +1,7 @@
 ---
 title: The Mom Test
 publish: true
+description: "A tactical framework for early-stage founders who need to validate (or invalidate) their bets before burning their runway."
 ---
 ## The Mom Test in Practice
 
@@ -923,4 +924,6 @@ Print this out. Check it off as you go.
 > 
 > Now go talk to 10 people.
 
+---
 
+**Next:** [[Customer Avatars]]

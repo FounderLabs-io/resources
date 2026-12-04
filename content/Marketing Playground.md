@@ -1,6 +1,8 @@
 ---
 title: Marketing Playground
 publish: false
+draft: true
+description: "Use this when you need 8+ touchpoints to convert customers: complex products, high-consideration purchases, or longer sales cycles."
 ---
 **Use this when:** You need 8+ touchpoints to convert customers (complex products, high consideration purchases, longer sales cycles). This complements [[Your First Funnel]] by showing how to create multiple conversion paths for different awareness levels.
 
@@ -268,3 +270,7 @@ Use Multi-Touch Framework after [[Your First Funnel]] proves demand. Now you're 
 4. Track which stage causes the most drop-off, create content to address it
 
 They work together: [[Your First Funnel]] finds product-market fit. Multi-Touch / Marketing Playground Framework scales it.
+
+---
+
+**Next:** [[index|Back to all guides]]

@@ -1,6 +1,7 @@
 ---
 title: Customer Development
 publish: true
+description: "Find a repeatable and scalable business model through validated learning before scaling."
 ---
 ## Sources
 
@@ -292,7 +293,7 @@ Once you've tested if customers have the problems you think they have and if you
 > 
 > The first phase is customer/problem discovery. You don't need to build here. This is what research, landing pages, small prototypes, MVPs, and other tiny tests and experiments can help you decide.  This is why we break the assumptions down into smaller and smaller versions - to test them as quickly as possible.  For example, if you're testing whether or not a target is reachable on a particular channel, you only need to DM them and see if they reply, not build or demo anything. 
 > 
-> The framework for ordering your hypothesis testing is [[Demo, Sell, Build]].
+> The framework for ordering your hypothesis testing is Demo, Sell, Build (see the Demo-Sell-Build steps in [[Your First Funnel]]).
 
 ## Note
 
@@ -307,3 +308,7 @@ Once you've tested if customers have the problems you think they have and if you
 - [Steve Blank's Customer Development Manifesto](https://growthorientedsustainableentrepreneurship.wordpress.com/wp-content/uploads/2016/07/en-customer-development-manifesto.pdf) (PDF)
 - [The Customer Development Model (CDM), product development and technology startups, by MaRS Startup Toolkit](https://learn.marsdd.com/article/the-customer-development-model-cdm-product-development-and-technology-startups/)
 - [Customer Development Process 101 – The Product Manager Guide, by UserPilot](https://userpilot.com/blog/customer-development-process/)
+
+---
+
+**Next:** [[The Mom Test]]
