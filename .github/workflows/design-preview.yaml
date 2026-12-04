@@ -1,0 +1,38 @@
+name: Design preview build (no deploy)
+
+# Builds design/** branches so they can be checked without a local build.
+# Uploads `public` as a plain artifact. It cannot deploy: no Pages permissions,
+# no Pages actions, and the production deploy (deploy.yaml) only runs on v4.
+on:
+  push:
+    branches:
+      - "design/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # git dates, same as deploy.yaml
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install Dependencies
+        run: npm ci
+      - name: Build Quartz
+        run: npx quartz build
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: design-preview
+          path: public
+          retention-days: 14
