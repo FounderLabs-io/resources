@@ -3,8 +3,6 @@ title: The Mom Test
 publish: true
 description: "A tactical framework for early-stage founders who need to validate (or invalidate) their bets before burning their runway."
 ---
-## The Mom Test in Practice
-
 *A tactical framework for early-stage founders who need to validate (or invalidate) their bets before burning their runway*
 
 ## Why This Framework Exists

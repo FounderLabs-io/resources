@@ -7,6 +7,7 @@ import Head from "./Head"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 
 export const INTER_WOFF2 = "/static/fonts/inter-latin-wght-normal.woff2"
+export const BRICOLAGE_WOFF2 = "/static/fonts/bricolage-grotesque-latin-wght-normal.woff2"
 
 export function canonicalUrl(baseUrl: string, slug: string): string {
   let path = slug
@@ -49,12 +50,17 @@ export default (() => {
         ? `https://${cfg.baseUrl}/`
         : canonicalUrl(cfg.baseUrl ?? "example.com", fileData.slug!)
     const kids = toChildArray(head.props.children).map((c) => rewrite(c, canonical))
-    // preload right after <meta charset>, ahead of the stylesheet
+    // preload both fonts right after <meta charset>, ahead of the stylesheet (R8).
+    // The 404 page is served at any path, so it gets <base href="/"> first:
+    // its relative links (Explorer, search results, title) then resolve from the root.
     const charsetAt = kids.findIndex((k: any) => k?.type === "meta" && k.props?.charSet)
+    const base = fileData.slug === "404" ? [<base href={new URL(`https://${cfg.baseUrl}`).pathname} />] : []
     kids.splice(
       charsetAt + 1,
       0,
+      ...base,
       <link rel="preload" href={INTER_WOFF2} as="font" type="font/woff2" crossOrigin="anonymous" />,
+      <link rel="preload" href={BRICOLAGE_WOFF2} as="font" type="font/woff2" crossOrigin="anonymous" />,
     )
     return cloneElement(
       head,

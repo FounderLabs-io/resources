@@ -1,5 +1,5 @@
 ---
-title: Founder Labs Resources
+title: FounderLabs Resources
 publish: true
 ---
 
@@ -9,7 +9,7 @@ Field-tested guides for bootstrapped founders going from idea to their first $5k
 
 **No customers yet.** Read [[Customer Development]], then [[The Mom Test]], then [[Customer Avatars]].
 
-**I know who it's for. I need them to buy.** Read [[Self-Selection]], then [[An Offer That Sells]].
+**You know who it's for, and now they need to buy.** Read [[Self-Selection]], then [[An Offer That Sells]].
 
 **People visit, but they don't buy.** Read [[Your First Funnel]], then [[Self-Selection]], then [[An Offer That Sells]].
 
@@ -22,7 +22,7 @@ Field-tested guides for bootstrapped founders going from idea to their first $5k
 - [[An Offer That Sells]]: use it to turn your product into an offer: what someone gets, how fast, what it costs them, and how sure they are it'll work.
 - [[Your First Funnel]]: use it when you need customers and want one simple, measurable path from first contact to sale.
 
-Also, there's a list of [[Suggested Tools]] I use for all my work. 
+The [[Suggested Tools]] page lists the tools behind these guides, from mind mapping to interview transcripts.
 
 There's also a weekly digest of [[Curated Bookmarks]]: useful links shared by the Founder Labs community.
 
@@ -32,4 +32,4 @@ There's also a weekly digest of [[Curated Bookmarks]]: useful links shared by th
 
 These work best with a weekly review: block 30 minutes every Friday, look at what's working and what's not, and pick one thing to focus on next week.
 
-Written by [Nate Ritter](https://nateritter.com) for the [Founder Labs community](https://founderlabs.io/community), and free for anyone to use. Have a request? Drop it [on Slack](https://founderlabs.io/community).
+Written by [Nate Ritter](https://nateritter.com) for the [FounderLabs community](https://founderlabs.io/community), and free for anyone to use. Have a request? Drop it [on Slack](https://founderlabs.io/community).

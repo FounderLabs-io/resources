@@ -1,5 +1,5 @@
 ---
-title: How to Construct an Offer That Sells
+title: An Offer That Sells
 publish: true
 description: "Your offer is the complete package of what someone gets, how fast they get it, what it costs them in time, effort, and money, and how certain they are it will work."
 ---

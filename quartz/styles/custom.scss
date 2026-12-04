@@ -20,6 +20,32 @@
   font-display: swap;
 }
 
+// R8: metric-matched fallbacks. Local Arial, scaled so its average advance width and
+// line box match each web font (measured from the woff2 hmtx/hhea tables on sample
+// text; the Inter values equal next/font's). The swap then shifts almost nothing.
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 107.42%;
+  ascent-override: 90.18%;
+  descent-override: 22.45%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Bricolage Grotesque Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 112.15%;
+  ascent-override: 82.93%;
+  descent-override: 24.08%;
+  line-gap-override: 0%;
+}
+// Quartz writes these vars in a later :root block, so this needs html:root to win
+html:root {
+  --headerFont: "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --titleFont: "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bodyFont: "Inter", "Inter Fallback", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
 :root {
   --fl-radius: 0.5rem;
   --fl-measure: 68ch;
@@ -43,6 +69,14 @@ article p,
 article li,
 article blockquote {
   line-height: 1.6;
+}
+// R3: base.scss sets text-wrap: pretty on p and li. In body text Chromium then breaks
+// lines early ("they're bad / at talking to people"), which looks like hard breaks in
+// the source. Plain greedy wrapping for reading text; headings keep balance.
+article p,
+article li,
+article blockquote p {
+  text-wrap: wrap;
 }
 
 h1,
@@ -118,6 +152,24 @@ strong {
   max-width: var(--fl-measure);
 }
 
+// R7: on desktop pages with an empty right rail (no TOC), center the column in the
+// middle track. The tracks are symmetric (320px rails), so it centers in the viewport.
+@media all and ($desktop) {
+  .page > #quartz-body:has(> .sidebar.right:empty) {
+    .center > article,
+    .page-header > .popover-hint,
+    .center > .page-footer {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    footer.fl-footer {
+      max-width: var(--fl-measure);
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
 // ---------- One link style (D15) ----------
 a,
 a.internal {
@@ -162,10 +214,17 @@ a.internal.tag-link {
   font-size: 0.85rem;
 }
 
+// R13: one focus ring everywhere, 3:1+ in both modes: light #2563eb 5.17:1 on white,
+// 4.94:1 on highlight; dark #60a5fa 7.02:1 on slate-900, 5.75:1 on highlight.
 :focus-visible {
-  outline: 2px solid var(--secondary);
+  outline: 2px solid var(--secondary) !important;
   outline-offset: 2px;
   border-radius: 2px;
+}
+// search.scss removes the outline on the search input; put it back for keyboard users
+.search .search-container .search-space > input:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 0;
 }
 
 ::selection {
@@ -307,26 +366,37 @@ ul.toc-content.overflow > li > a {
 body[data-slug^="bookmarks/"],
 body[data-slug="Curated-Bookmarks"] {
   article {
+    // section headings ("## Latest", "## Archive" on the landing)
     h2 {
       margin-top: 2.75rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--lightgray);
       font-size: 1.3rem;
     }
-    // landing page: "## Latest" then "### Category" groups
-    h3 {
-      margin: 1.75rem 0 0.25rem;
-      font-size: 0.82rem;
-      font-family: var(--bodyFont);
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--gray);
-    }
     h2:first-child {
       border-top: none;
       padding-top: 0;
     }
+  }
+}
+// R12: one category-heading style on both page types: "## Category" in a weekly post
+// and "### Category" under "## Latest" on the landing page.
+body[data-slug^="bookmarks/"]:not([data-slug="bookmarks/index"]) article h2,
+body[data-slug="Curated-Bookmarks"] article h3 {
+  margin: 2rem 0 0.25rem;
+  padding-top: 0;
+  border-top: none;
+  font-size: 0.82rem;
+  font-family: var(--bodyFont);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+body[data-slug^="bookmarks/"],
+body[data-slug="Curated-Bookmarks"] {
+  article {
 
     ul:not(.tags) {
       list-style: none;

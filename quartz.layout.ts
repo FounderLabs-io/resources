@@ -3,6 +3,9 @@ import * as Component from "./quartz/components"
 import FLHead from "./quartz/components/FLHead"
 import FLPageTitle from "./quartz/components/FLPageTitle"
 import FLFooter from "./quartz/components/FLFooter"
+import FLContentMeta from "./quartz/components/FLContentMeta"
+import FLNotFound from "./quartz/components/FLNotFound"
+import { FLSkipLink, FLMainAnchor } from "./quartz/components/FLSkipLink"
 
 // Explorer order (D4): guides A-Z first, then the Curated Bookmarks landing page,
 // then any other folder, and the bookmarks/ archive folder last. Weekly posts
@@ -44,6 +47,12 @@ const isIndexLike = (page: any) => {
   return slug === "index" || slug === "Curated-Bookmarks" || slug.endsWith("/index")
 }
 
+// Bookmarks pages keep their tags in frontmatter (RSS, tag pages) but don't show them.
+const isBookmarksPage = (page: any) => {
+  const slug = slugOf(page)
+  return slug === "Curated-Bookmarks" || slug.startsWith("bookmarks/")
+}
+
 // TOC only on long guides (D3).
 const isLongPage = (page: any) => {
   const toc = page.fileData.toc ?? []
@@ -58,7 +67,7 @@ export const sharedPageComponents: SharedLayout = {
   afterBody: [],
   footer: FLFooter({
     links: {
-      "Founder Labs Community": "https://founderlabs.io/community",
+      "FounderLabs Community": "https://founderlabs.io/community",
       "Startup Founder Newsletter": "https://writings.founderlabs.io",
     },
   }),
@@ -67,12 +76,15 @@ export const sharedPageComponents: SharedLayout = {
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
+    FLMainAnchor(),
     Component.ConditionalRender({ component: Component.Breadcrumbs({ showCurrentPage: false }), condition: breadcrumbsAddInfo }),
     Component.ArticleTitle(),
-    Component.ConditionalRender({ component: Component.ContentMeta(), condition: (p) => !isIndexLike(p) }),
-    Component.TagList(),
+    // reading time everywhere; the date only on weekly bookmarks posts (R2)
+    Component.ConditionalRender({ component: FLContentMeta(), condition: (p) => !isIndexLike(p) }),
+    Component.ConditionalRender({ component: Component.TagList(), condition: (p) => !isBookmarksPage(p) }),
   ],
   left: [
+    FLSkipLink(),
     FLPageTitle(),
     Component.MobileOnly(Component.Spacer()),
     Component.Flex({
@@ -97,10 +109,12 @@ export const defaultContentPageLayout: PageLayout = {
 // components for pages that display lists of pages (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [
+    FLMainAnchor(),
     Component.ConditionalRender({ component: Component.Breadcrumbs({ showCurrentPage: false }), condition: breadcrumbsAddInfo }),
     Component.ArticleTitle(),
   ],
   left: [
+    FLSkipLink(),
     FLPageTitle(),
     Component.MobileOnly(Component.Spacer()),
     Component.Flex({
@@ -116,3 +130,12 @@ export const defaultListPageLayout: PageLayout = {
   ],
   right: [],
 }
+
+// Branded 404 (R9): the list-page sidebar (title, search, theme, Explorer) around the
+// FLNotFound body. Used by the FLNotFoundPage emitter in quartz.config.ts.
+export const notFoundPageLayout: PageLayout = {
+  beforeBody: [FLMainAnchor()],
+  left: defaultListPageLayout.left,
+  right: [],
+}
+export const notFoundPageBody = FLNotFound()

@@ -6,6 +6,12 @@ import { QuartzEmitterPlugin } from "./quartz/plugins/types"
 import { write } from "./quartz/plugins/emitters/helpers"
 import { FullSlug } from "./quartz/util/path"
 import { flOgImage } from "./quartz/components/FLOgImage"
+import { QuartzComponentProps } from "./quartz/components/types"
+import BodyConstructor from "./quartz/components/Body"
+import { pageResources, renderPage } from "./quartz/components/renderPage"
+import { FullPageLayout } from "./quartz/cfg"
+import { defaultProcessedContent } from "./quartz/plugins/vfile"
+import { sharedPageComponents, notFoundPageLayout, notFoundPageBody } from "./quartz.layout"
 
 // Quartz's Static emitter copies quartz/static/* to /static/*. Crawlers only read
 // /robots.txt, so this tiny emitter copies quartz/static/robots.txt to the site root.
@@ -17,6 +23,45 @@ const RootRobots: QuartzEmitterPlugin = () => ({
   },
   async *partialEmit() {},
 })
+
+// Branded 404 (R9). Same as Quartz's NotFoundPage emitter, but with the site
+// sidebar (title, search, theme, Explorer) and the FLNotFound body, which lists
+// the guides, so it gets allFiles. Replaces Plugin.NotFoundPage() below.
+const FLNotFoundPage: QuartzEmitterPlugin = () => {
+  const opts: FullPageLayout = { ...sharedPageComponents, ...notFoundPageLayout, pageBody: notFoundPageBody }
+  const Body = BodyConstructor()
+  return {
+    name: "404Page",
+    getQuartzComponents() {
+      return [opts.head, ...opts.header, Body, ...opts.beforeBody, opts.pageBody, ...opts.afterBody, ...opts.left, ...opts.right, opts.footer]
+    },
+    async *emit(ctx, content, resources) {
+      const cfg = ctx.cfg.configuration
+      const slug = "404" as FullSlug
+      const url = new URL(`https://${cfg.baseUrl ?? "example.com"}`)
+      const path = url.pathname as FullSlug
+      const title = "Page not found"
+      const [tree, vfile] = defaultProcessedContent({
+        slug,
+        text: title,
+        description: "That page isn't here (yet). Search the site or pick a guide.",
+        frontmatter: { title, tags: [] },
+      })
+      const externalResources = pageResources(path, resources)
+      const componentData: QuartzComponentProps = {
+        ctx,
+        fileData: vfile.data,
+        externalResources,
+        cfg,
+        children: [],
+        tree,
+        allFiles: content.map((c) => c[1].data),
+      }
+      yield write({ ctx, content: renderPage(cfg, slug, componentData, opts, externalResources), slug, ext: ".html" })
+    },
+    async *partialEmit() {},
+  }
+}
 
 /**
  * Quartz 4 Configuration
@@ -107,7 +152,7 @@ const config: QuartzConfig = {
       Plugin.Static(),
       RootRobots(),
       Plugin.Favicon(),
-      Plugin.NotFoundPage(),
+      FLNotFoundPage(),
       // Comment out CustomOgImages to speed up build time
       Plugin.CustomOgImages({ imageStructure: flOgImage }),
     ],

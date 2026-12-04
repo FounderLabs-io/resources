@@ -287,6 +287,6 @@ The funnel shows you where to look. The weekly review helps you decide where to 
 
 ---
 
-_This resource is part of the [[index|Founder Labs Resources]] library. Questions? Drop them in Slack._
+_This resource is part of the [[index|FounderLabs Resources]] library. Questions? Drop them in Slack._
 
 **Next:** [[index|Back to all guides]]
