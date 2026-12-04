@@ -1,6 +1,7 @@
 ---
 title: Self-Selection
 publish: true
+description: "Your messaging should work as a filter, so the right people self-select in and the wrong people self-select out before they waste your time or their money."
 ---
 Your messaging should function as a filter: making the right people self-select IN and the wrong people self-select OUT before they waste your time or their money.
 
@@ -294,3 +295,7 @@ If your ICP doesn't have a name, you can create one.
 - [[Customer Development]] - How to discover ICP language through interviews
 - [[The Mom Test]] - How to ask questions without biasing responses
 - [[Your First Funnel]] - Where self-selection appears in conversion stages
+
+---
+
+**Next:** [[An Offer That Sells]]

@@ -1,6 +1,7 @@
 ---
 title: Your First Funnel
 publish: true
+description: "A funnel is just a linear process with drop-off between steps, and you should start building yours in the idea stage."
 ---
 You have a product (or an idea for one). You need customers. 
 
@@ -286,4 +287,6 @@ The funnel shows you where to look. The weekly review helps you decide where to 
 
 ---
 
-_This resource is part of the [Founder Labs Resources](https://claude.ai/) library. Questions? Drop them in Slack._
+_This resource is part of the [[index|Founder Labs Resources]] library. Questions? Drop them in Slack._
+
+**Next:** [[index|Back to all guides]]

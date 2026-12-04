@@ -1,6 +1,7 @@
 ---
 title: How to Construct an Offer That Sells
 publish: true
+description: "Your offer is the complete package of what someone gets, how fast they get it, what it costs them in time, effort, and money, and how certain they are it will work."
 ---
 Your offer isn't your product. 
 
@@ -326,7 +327,11 @@ Get the offer right first.
 
 ## Related Resources
 
-- [Customer Development](https://claude.ai/chat/Customer-Development) - Understand what your customers actually want before constructing your offer
-- [Your First Funnel](https://claude.ai/chat/Your-First-Funnel) - Where your offer lives in your sales process
-- [The Mom Test](https://claude.ai/chat/The-Mom-Test) - Validate your offer assumptions through better customer interviews
-- [Customer Avatars](https://claude.ai/chat/Customer-Avatars) - Know exactly who you're making this offer to
+- [[Customer Development]] - Understand what your customers actually want before constructing your offer
+- [[Your First Funnel]] - Where your offer lives in your sales process
+- [[The Mom Test]] - Validate your offer assumptions through better customer interviews
+- [[Customer Avatars]] - Know exactly who you're making this offer to
+
+---
+
+**Next:** [[Your First Funnel]]
