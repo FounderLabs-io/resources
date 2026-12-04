@@ -4,7 +4,7 @@ publish: true
 modified: 2026-12-03
 ---
 
-Links curated from the [Founder Labs community](https://founderlabs.io/community). Each one was shared in our AI links channel and kept here so it doesn't disappear. Every entry says what the link is and why a bootstrapped founder might care.
+Tools and reads worth a founder's time, picked each week by [FounderLabs](https://founderlabs.io). Every entry says what the link is and why a bootstrapped founder might care.
 
 New links are collected into a weekly digest. Subscribe via [RSS](https://resources.founderlabs.io/index.xml).
 
