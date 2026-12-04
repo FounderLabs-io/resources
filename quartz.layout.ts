@@ -32,6 +32,7 @@ const slugOf = (page: any): string => page.fileData.slug ?? ""
 
 // Breadcrumbs only where they add a level the H1 doesn't already say (D14):
 // e.g. bookmarks/2026-11-30 and tag pages; not on top-level pages or folder indexes.
+// showCurrentPage: false, so the last crumb never repeats the H1.
 const breadcrumbsAddInfo = (page: any) => {
   const slug = slugOf(page)
   return slug.includes("/") && !slug.endsWith("/index")
@@ -66,7 +67,7 @@ export const sharedPageComponents: SharedLayout = {
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    Component.ConditionalRender({ component: Component.Breadcrumbs(), condition: breadcrumbsAddInfo }),
+    Component.ConditionalRender({ component: Component.Breadcrumbs({ showCurrentPage: false }), condition: breadcrumbsAddInfo }),
     Component.ArticleTitle(),
     Component.ConditionalRender({ component: Component.ContentMeta(), condition: (p) => !isIndexLike(p) }),
     Component.TagList(),
@@ -96,7 +97,7 @@ export const defaultContentPageLayout: PageLayout = {
 // components for pages that display lists of pages (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [
-    Component.ConditionalRender({ component: Component.Breadcrumbs(), condition: breadcrumbsAddInfo }),
+    Component.ConditionalRender({ component: Component.Breadcrumbs({ showCurrentPage: false }), condition: breadcrumbsAddInfo }),
     Component.ArticleTitle(),
   ],
   left: [
