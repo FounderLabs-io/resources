@@ -339,7 +339,7 @@ When was the last time [problem] caused you a real headache? What happened?
 > 
 > "When was the last time scheduling a service appointment caused you real frustration? Can you tell me more about how that came about and what it cost you?"
 
-**Why:** Gets emotional, specific stories (where truth lives). Could show value-based pricing opportunity. Opportunity for you to write down "[[The Mom Test#Emotional Conversion Language Listen For This|emotional conversion words]]" to use in marketing, landing page, and email copy later.
+**Why:** Gets emotional, specific stories (where truth lives). Could show value-based pricing opportunity. Opportunity for you to write down "[[The Mom Test#Emotional Conversion Words|emotional conversion words]]" to use in marketing, landing page, and email copy later.
 
 **9) The "What Would Have To Be True" Question**
 
