@@ -145,9 +145,10 @@ strong {
   color: var(--dark);
 }
 
-// Comfortable measure (~68ch) for reading
+// Comfortable measure (~68ch) for reading. List pages (folders, tags) wrap their body
+// in .center > .popover-hint instead of an article, so it gets the same measure.
 .page .center > article,
-.page .center > .popover-hint, // list pages (folders, tags) wrap their body in this
+.page .center > .popover-hint,
 .page .page-header > .popover-hint,
 .page .center > .page-footer {
   max-width: var(--fl-measure);
