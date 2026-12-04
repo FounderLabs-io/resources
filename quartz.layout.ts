@@ -79,7 +79,7 @@ export const defaultContentPageLayout: PageLayout = {
     FLMainAnchor(),
     Component.ConditionalRender({ component: Component.Breadcrumbs({ showCurrentPage: false }), condition: breadcrumbsAddInfo }),
     Component.ArticleTitle(),
-    // reading time everywhere; the date only on weekly bookmarks posts (R2)
+    // reading time only; no dates (R2 guides, round 3 week posts: the title is the date range)
     Component.ConditionalRender({ component: FLContentMeta(), condition: (p) => !isIndexLike(p) }),
     Component.ConditionalRender({ component: Component.TagList(), condition: (p) => !isBookmarksPage(p) }),
   ],
@@ -93,8 +93,8 @@ export const defaultContentPageLayout: PageLayout = {
           Component: Component.Search(),
           grow: true,
         },
+        // No ReaderMode: one toolbar on every page type (search + theme), P2 round 3
         { Component: Component.Darkmode() },
-        { Component: Component.ReaderMode() },
       ],
     }),
     Component.Explorer(explorerOptions),

@@ -5,6 +5,10 @@ description: "A tactical framework for early-stage founders who need to validate
 ---
 *A tactical framework for early-stage founders who need to validate (or invalidate) their bets before burning their runway*
 
+**Based on:** Rob Fitzpatrick's "[The Mom Test](https://amzn.to/450XT6t)" + real-world application early-stage founders and their customers
+
+[Jump to the questions](#question-templates)
+
 ## Why This Framework Exists
 
 Founders traditionally stink at customer interviews. Not because they're bad at talking to people, but because they ask the wrong questions and get misleading answers.
@@ -12,8 +16,6 @@ Founders traditionally stink at customer interviews. Not because they're bad at 
 When this happens, they build something nobody wants, burn months of runway, and launch to crickets.
 
 This framework teaches you how to have conversations that reveal truth that helps you move your business forward, instead of polite lies that delay, or worse distract.
-
-**Based on:** Rob Fitzpatrick's "[The Mom Test](https://amzn.to/450XT6t)" + real-world application early-stage founders and their customers
 
 ---
 

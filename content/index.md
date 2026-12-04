@@ -7,9 +7,9 @@ Field-tested guides for bootstrapped founders going from idea to their first $5k
 
 ## Start here
 
-**No customers yet.** Read [[Customer Development]], then [[The Mom Test]], then [[Customer Avatars]].
+**I have no customers yet.** Read [[Customer Development]], then [[The Mom Test]], then [[Customer Avatars]].
 
-**You know who it's for, and now they need to buy.** Read [[Self-Selection]], then [[An Offer That Sells]].
+**I know who it's for. I need them to buy.** Read [[Self-Selection]], then [[An Offer That Sells]].
 
 **People visit, but they don't buy.** Read [[Your First Funnel]], then [[Self-Selection]], then [[An Offer That Sells]].
 

@@ -168,6 +168,37 @@ strong {
   }
 }
 
+// Footer lines up with the text column (round 3 P2): same measure, and the same R7
+// centering when there is no TOC. FLFooter sets its font-size to 17px so 68ch matches
+// the article's 68ch.
+.page > #quartz-body > footer.fl-footer {
+  max-width: var(--fl-measure);
+}
+@media all and ($desktop) {
+  .page > #quartz-body:has(> .sidebar.right:empty) > footer.fl-footer {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+// Short pages (round 3 P2): the sticky 100vh sidebars span every grid row, so Quartz's
+// all-auto rows shared the spare height and opened a ~300px gap above the footer.
+// .center auto-places into row 1 and row 2 stays empty, so make that empty row the 1fr
+// spacer: the footer sits at the bottom of a min-height:100dvh grid on short pages
+// and right after the content on long ones.
+@media all and ($desktop) {
+  .page > #quartz-body {
+    min-height: 100dvh;
+    grid-template-rows: auto 1fr auto;
+  }
+}
+@media all and ($tablet) {
+  .page > #quartz-body {
+    min-height: 100dvh;
+    grid-template-rows: auto 1fr auto auto;
+  }
+}
+
 // ---------- One link style (D15) ----------
 a,
 a.internal {
@@ -286,7 +317,13 @@ table {
   }
 }
 
-// Search box: brand border + radius; icon-only button on phones so the title fits one line
+// Search box: brand border + radius; icon-only button on phones so the title fits one line.
+// Fixed width on wider screens (round 3 P2) so the toolbar is identical on every page.
+@media all and not ($mobile) {
+  .sidebar.left .flex-component > div:has(> .search) {
+    flex: 0 0 13.75rem !important;
+  }
+}
 .search > .search-button {
   border: 1px solid var(--lightgray);
   border-radius: var(--fl-radius);
@@ -301,10 +338,6 @@ table {
   }
   .page-title {
     font-size: 1.08rem;
-  }
-  // reader mode adds little on a phone and pushes the title onto two lines
-  .readermode {
-    display: none;
   }
   .search > .search-button {
     width: 2.25rem;

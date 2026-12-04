@@ -44,7 +44,7 @@ export default ((opts?: Options) => {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.5rem;
-  font-size: 0.9rem;
+  font-size: 17px; /* same as .center, so the 68ch max-width in custom.scss equals the article measure */
   color: var(--gray);
 }
 .fl-footer a { font-weight: 500; text-decoration: none; background: none; padding: 0; }
@@ -60,6 +60,7 @@ export default ((opts?: Options) => {
 }
 .fl-footer-links {
   list-style: none;
+  font-size: 0.9rem;
   margin: 0;
   padding: 0;
   display: flex;
