@@ -147,6 +147,7 @@ strong {
 
 // Comfortable measure (~68ch) for reading
 .page .center > article,
+.page .center > .popover-hint, // list pages (folders, tags) wrap their body in this
 .page .page-header > .popover-hint,
 .page .center > .page-footer {
   max-width: var(--fl-measure);
@@ -157,6 +158,7 @@ strong {
 @media all and ($desktop) {
   .page > #quartz-body:has(> .sidebar.right:empty) {
     .center > article,
+    .center > .popover-hint,
     .page-header > .popover-hint,
     .center > .page-footer {
       margin-left: auto;
