@@ -1,3 +1,427 @@
 @use "./base.scss";
+@use "./variables.scss" as *;
 
-// put your custom CSS here!
+// FounderLabs theme for Quartz (T1: D1, D2, D3, D10, D14, D15 + D6 bookmarks CSS).
+// Tokens live in quartz.config.ts (colors) and here (type, spacing).
+
+// ---------- Fonts (D2): self-hosted latin variable woff2, 87.5 KiB total ----------
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/static/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --fl-radius: 0.5rem;
+  --fl-measure: 68ch;
+  --fl-top: 2.5rem;
+}
+
+// ---------- Type (D15) ----------
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01";
+}
+
+.center,
+.page-header {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+article p,
+article li,
+article blockquote {
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.article-title {
+  font-family: var(--headerFont);
+  color: var(--dark);
+  font-weight: 700;
+  text-wrap-style: balance;
+}
+
+// one-line site title (D11); text-wrap shorthand above must not reset it
+// (base.scss gives every <a> `text-wrap: pretty`, which resets text-wrap-mode)
+.page-title,
+.page-title * {
+  white-space: nowrap;
+  text-wrap-mode: nowrap;
+}
+
+.page article > h1,
+.page .article-title,
+h1 {
+  font-size: 2.35rem;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 0.5rem 0 0.75rem;
+}
+h2 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  margin-top: 2.4rem;
+  margin-bottom: 0.6rem;
+}
+h3 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.9rem;
+  margin-bottom: 0.4rem;
+}
+h4,
+h5,
+h6 {
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+
+@media all and ($mobile) {
+  .page article > h1,
+  .page .article-title,
+  h1 {
+    font-size: 1.95rem;
+  }
+  h2 {
+    font-size: 1.35rem;
+  }
+}
+
+strong {
+  font-weight: 600;
+  color: var(--dark);
+}
+
+// Comfortable measure (~68ch) for reading
+.page .center > article,
+.page .page-header > .popover-hint,
+.page .center > .page-footer {
+  max-width: var(--fl-measure);
+}
+
+// ---------- One link style (D15) ----------
+a,
+a.internal {
+  color: var(--secondary);
+  font-weight: 500;
+  transition: color 0.15s ease;
+  &:hover {
+    color: var(--tertiary);
+  }
+}
+a.internal {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  line-height: inherit;
+}
+article a,
+article a.internal,
+.page-header .content-meta a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+article a.internal.broken {
+  color: var(--gray);
+  opacity: 1;
+}
+a.external .external-icon {
+  display: none;
+}
+// tag pills stay as quiet chips outside the article body
+a.internal.tag-link {
+  text-decoration: none;
+  background-color: var(--highlight);
+  border: 1px solid var(--lightgray);
+  border-radius: 999px;
+  padding: 0 0.55rem;
+  font-size: 0.85rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--secondary) 22%, transparent);
+  color: var(--dark);
+}
+
+// ---------- Chrome (D14) ----------
+.page > #quartz-body .sidebar {
+  padding-top: var(--fl-top);
+}
+.page > #quartz-body .page-header {
+  margin-top: var(--fl-top);
+}
+@media all and ($mobile) {
+  .page > #quartz-body .sidebar.left {
+    padding-top: 1rem;
+  }
+  .page > #quartz-body .page-header {
+    margin-top: 1.25rem;
+  }
+}
+
+.content-meta {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+.breadcrumb-container {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  .breadcrumb-element p {
+    color: var(--gray);
+  }
+}
+
+// Quartz puts an <hr> above the (empty) afterBody area; the footer has its own rule
+.page .center > hr {
+  display: none;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--lightgray);
+  margin: 2.5rem 0;
+}
+
+blockquote {
+  border-left: 3px solid var(--lightgray);
+}
+
+pre,
+code {
+  border-radius: var(--fl-radius);
+}
+
+table {
+  border-collapse: collapse;
+  th,
+  td {
+    border-bottom: 1px solid var(--lightgray);
+  }
+}
+
+// Search box: brand border + radius; icon-only button on phones so the title fits one line
+.search > .search-button {
+  border: 1px solid var(--lightgray);
+  border-radius: var(--fl-radius);
+  background-color: var(--light);
+  & > p {
+    color: var(--gray);
+  }
+}
+@media all and ($mobile) {
+  .sidebar.left {
+    gap: 0.25rem !important;
+  }
+  .page-title {
+    font-size: 1.08rem;
+  }
+  // reader mode adds little on a phone and pushes the title onto two lines
+  .readermode {
+    display: none;
+  }
+  .search > .search-button {
+    width: 2.25rem;
+    padding: 0 0.5rem;
+    border: none;
+    & > p {
+      display: none;
+    }
+  }
+}
+
+// Explorer: quieter folders, clear active page (tertiary = blue-800, 8.7:1)
+.explorer {
+  .folder-container div > a,
+  .folder-container div > button span {
+    color: var(--dark);
+    font-family: var(--bodyFont);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  li > a {
+    color: var(--darkgray);
+    opacity: 1;
+    font-weight: 450;
+    &:hover {
+      color: var(--secondary);
+    }
+    &.active {
+      color: var(--tertiary);
+      font-weight: 600;
+      opacity: 1;
+    }
+  }
+}
+
+// TOC (D3): readable, not faded. Out-of-view = gray (4.76:1 / 6.96:1), in-view = dark.
+ul.toc-content.overflow > li > a {
+  opacity: 1;
+  color: var(--gray);
+  font-weight: 450;
+  &.in-view {
+    opacity: 1;
+    color: var(--dark);
+  }
+}
+.toc .toc-header h3 {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+// ---------- Curated Bookmarks (D6) ----------
+// New renderer: "## Category" then "- [Title](url) — description" with an
+// indented "*Why it matters:* ..." line. Also degrades cleanly on the old flat
+// "- **Category** · [Title](url) — desc *Why it matters:* ..." format.
+body[data-slug^="bookmarks/"],
+body[data-slug="Curated-Bookmarks"] {
+  article {
+    h2 {
+      margin-top: 2.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--lightgray);
+      font-size: 1.3rem;
+    }
+    // landing page: "## Latest" then "### Category" groups
+    h3 {
+      margin: 1.75rem 0 0.25rem;
+      font-size: 0.82rem;
+      font-family: var(--bodyFont);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    h2:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    ul:not(.tags) {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.5rem 0 1.5rem;
+    }
+    ul:not(.tags) > li {
+      padding: 1.05rem 0;
+      margin: 0;
+      border-bottom: 1px solid var(--lightgray);
+      &:last-child {
+        border-bottom: none;
+      }
+      // title link first: stronger, no underline until hover
+      > a:first-child,
+      > p:first-child > a:first-child {
+        font-family: var(--headerFont);
+        font-weight: 650;
+        font-size: 1.06rem;
+        letter-spacing: -0.01em;
+        text-decoration-color: transparent;
+        &:hover {
+          text-decoration-color: currentColor;
+        }
+      }
+      // old format: "**Category** ·" as a quiet eyebrow
+      > strong:first-child {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--gray);
+      }
+      // "Why it matters:" on its own line (works when it is inline in the same paragraph)
+      > em,
+      > p > em {
+        font-style: normal;
+        font-weight: 600;
+        color: var(--dark);
+        &::before {
+          content: "";
+          display: block;
+          margin-top: 0.45rem;
+        }
+      }
+      // renderer emits "desc\" (hard break) before the em: the <br> already breaks the line
+      > br + em::before,
+      > p > br + em::before {
+        content: none;
+      }
+      > br + em,
+      > p > br + em {
+        display: inline-block;
+        margin-top: 0.4rem;
+      }
+      > p {
+        margin: 0;
+      }
+      > p + p {
+        margin-top: 0.45rem;
+      }
+    }
+  }
+}
+
+// Archive folder page: one row per week, no tags, no folder count, no ragged dates
+body[data-slug="bookmarks/index"],
+body[data-slug="bookmarks"] {
+  .page-listing > p:first-child {
+    display: none;
+  }
+  ul.section-ul {
+    border-top: 1px solid var(--lightgray);
+  }
+  li.section-li {
+    margin: 0;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--lightgray);
+    > .section {
+      display: block;
+      > .meta,
+      > .tags {
+        display: none;
+      }
+      .desc h3 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-family: var(--headerFont);
+      }
+      .desc h3 > a {
+        color: var(--secondary);
+        font-weight: 600;
+        background: none;
+        padding: 0;
+      }
+    }
+  }
+}

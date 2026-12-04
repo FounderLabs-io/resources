@@ -1,30 +1,64 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import FLHead from "./quartz/components/FLHead"
+import FLPageTitle from "./quartz/components/FLPageTitle"
+import FLFooter from "./quartz/components/FLFooter"
 
-// Explorer: Curated Bookmarks weekly posts (bookmarks/YYYY-MM-DD) sort newest
-// first; everything else keeps Quartz's default (folders first, then A-Z).
-// Self-contained on purpose: Quartz serializes sortFn into the client script.
+// Explorer order (D4): guides A-Z first, then the Curated Bookmarks landing page,
+// then any other folder, and the bookmarks/ archive folder last. Weekly posts
+// inside bookmarks/ sort newest first.
+// Self-contained on purpose: Quartz serializes sortFn/mapFn into the client script.
 const explorerOptions = {
+  // No inner named functions here: esbuild keepNames would wrap them in __name(),
+  // which does not exist in the browser.
   sortFn: (a: any, b: any) => {
+    const ra = a.isFolder ? (a.slugSegment === "bookmarks" ? 3 : 2) : a.slugSegment === "Curated-Bookmarks" ? 1 : 0
+    const rb = b.isFolder ? (b.slugSegment === "bookmarks" ? 3 : 2) : b.slugSegment === "Curated-Bookmarks" ? 1 : 0
+    if (ra !== rb) return ra - rb
     if (!a.isFolder && !b.isFolder && a.slug.startsWith("bookmarks/") && b.slug.startsWith("bookmarks/")) {
       return b.slug.localeCompare(a.slug)
     }
-    if ((!a.isFolder && !b.isFolder) || (a.isFolder && b.isFolder)) {
-      return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" })
-    }
-    return !a.isFolder && b.isFolder ? 1 : -1
+    return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" })
   },
+  // "Week of Nov 30, 2026 — 4 links" -> "Nov 30, 2026" so weekly entries fit on one line
+  mapFn: (node: any) => {
+    if (!node.isFolder && node.slug.startsWith("bookmarks/")) {
+      node.displayName = node.displayName.replace(/^Week of /, "").replace(/\s+—\s+\d+\s+links?$/, "")
+    }
+  },
+}
+
+const slugOf = (page: any): string => page.fileData.slug ?? ""
+
+// Breadcrumbs only where they add a level the H1 doesn't already say (D14):
+// e.g. bookmarks/2026-11-30 and tag pages; not on top-level pages or folder indexes.
+const breadcrumbsAddInfo = (page: any) => {
+  const slug = slugOf(page)
+  return slug.includes("/") && !slug.endsWith("/index")
+}
+
+// Date + reading time are noise on index-like pages (D14).
+const isIndexLike = (page: any) => {
+  const slug = slugOf(page)
+  return slug === "index" || slug === "Curated-Bookmarks" || slug.endsWith("/index")
+}
+
+// TOC only on long guides (D3).
+const isLongPage = (page: any) => {
+  const toc = page.fileData.toc ?? []
+  const words = (page.fileData.text ?? "").split(/\s+/).length
+  return toc.length >= 5 && words >= 1200
 }
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
-  head: Component.Head(),
+  head: FLHead(),
   header: [],
   afterBody: [],
-  footer: Component.Footer({
+  footer: FLFooter({
     links: {
       "Founder Labs Community": "https://founderlabs.io/community",
-      "Startup Founder Newsletter": "https://writings.founderlabs.io"
+      "Startup Founder Newsletter": "https://writings.founderlabs.io",
     },
   }),
 }
@@ -32,16 +66,13 @@ export const sharedPageComponents: SharedLayout = {
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
-    }),
+    Component.ConditionalRender({ component: Component.Breadcrumbs(), condition: breadcrumbsAddInfo }),
     Component.ArticleTitle(),
-    Component.ContentMeta(),
+    Component.ConditionalRender({ component: Component.ContentMeta(), condition: (p) => !isIndexLike(p) }),
     Component.TagList(),
   ],
   left: [
-    Component.PageTitle(),
+    FLPageTitle(),
     Component.MobileOnly(Component.Spacer()),
     Component.Flex({
       components: [
@@ -56,17 +87,20 @@ export const defaultContentPageLayout: PageLayout = {
     Component.Explorer(explorerOptions),
   ],
   right: [
-    Component.Graph(),
-    Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
+    Component.DesktopOnly(
+      Component.ConditionalRender({ component: Component.TableOfContents(), condition: isLongPage }),
+    ),
   ],
 }
 
-// components for pages that display lists of pages  (e.g. tags or folders)
+// components for pages that display lists of pages (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
+  beforeBody: [
+    Component.ConditionalRender({ component: Component.Breadcrumbs(), condition: breadcrumbsAddInfo }),
+    Component.ArticleTitle(),
+  ],
   left: [
-    Component.PageTitle(),
+    FLPageTitle(),
     Component.MobileOnly(Component.Spacer()),
     Component.Flex({
       components: [

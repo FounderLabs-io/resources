@@ -1,5 +1,22 @@
+import fs from "fs"
+import path from "path"
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
+import { QuartzEmitterPlugin } from "./quartz/plugins/types"
+import { write } from "./quartz/plugins/emitters/helpers"
+import { FullSlug } from "./quartz/util/path"
+import { flOgImage } from "./quartz/components/FLOgImage"
+
+// Quartz's Static emitter copies quartz/static/* to /static/*. Crawlers only read
+// /robots.txt, so this tiny emitter copies quartz/static/robots.txt to the site root.
+const RootRobots: QuartzEmitterPlugin = () => ({
+  name: "RootRobots",
+  async *emit(ctx) {
+    const src = path.join("quartz", "static", "robots.txt")
+    yield write({ ctx, slug: "robots" as FullSlug, ext: ".txt", content: fs.readFileSync(src, "utf8") })
+  },
+  async *partialEmit() {},
+})
 
 /**
  * Quartz 4 Configuration
@@ -8,7 +25,7 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Founder Labs Resources",
+    pageTitle: "FounderLabs Resources",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
@@ -20,35 +37,38 @@ const config: QuartzConfig = {
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {
-      fontOrigin: "googleFonts",
+      // Self-hosted latin variable woff2 (quartz/static/fonts, @font-face in custom.scss)
+      fontOrigin: "local",
       cdnCaching: true,
       typography: {
-        header: "Schibsted Grotesk",
-        body: "Source Sans Pro",
-        code: "IBM Plex Mono",
+        header: "Bricolage Grotesque",
+        body: "Inter",
+        code: "SFMono-Regular",
       },
+      // founderlabs.io tokens (D1); dark palette from the Tailwind slates (D10).
+      // Contrast ratios: PAI WORK fl-resources-design/t1-report.md
       colors: {
         lightMode: {
-          light: "#faf8f8",
-          lightgray: "#e5e5e5",
-          gray: "#b8b8b8",
-          darkgray: "#4e4e4e",
-          dark: "#2b2b2b",
-          secondary: "#284b63",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#fff23688",
+          light: "#ffffff",
+          lightgray: "#e2e8f0",
+          gray: "#64748b",
+          darkgray: "#1f2937",
+          dark: "#111827",
+          secondary: "#2563eb",
+          tertiary: "#1e40af",
+          highlight: "#f8fafc",
+          textHighlight: "#fef08a",
         },
         darkMode: {
-          light: "#161618",
-          lightgray: "#393639",
-          gray: "#646464",
-          darkgray: "#d4d4d4",
-          dark: "#ebebec",
-          secondary: "#7b97aa",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#b3aa0288",
+          light: "#0f172a",
+          lightgray: "#334155",
+          gray: "#94a3b8",
+          darkgray: "#cbd5e1",
+          dark: "#f1f5f9",
+          secondary: "#60a5fa",
+          tertiary: "#93c5fd",
+          highlight: "#1e293b",
+          textHighlight: "#854d0e",
         },
       },
     },
@@ -71,7 +91,6 @@ const config: QuartzConfig = {
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
-      Plugin.Latex({ renderEngine: "katex" }),
     ],
     filters: [Plugin.RemoveDrafts()],
     emitters: [
@@ -86,10 +105,11 @@ const config: QuartzConfig = {
       }),
       Plugin.Assets(),
       Plugin.Static(),
+      RootRobots(),
       Plugin.Favicon(),
       Plugin.NotFoundPage(),
       // Comment out CustomOgImages to speed up build time
-      Plugin.CustomOgImages(),
+      Plugin.CustomOgImages({ imageStructure: flOgImage }),
     ],
   },
 }
