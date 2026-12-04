@@ -28,6 +28,7 @@ Links curated from the [Founder Labs community](https://founderlabs.io/community
 - [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) — Runs Claude Code agents as phone testers on GitHub's free runners, driving iOS Simulators and Android emulators to find broken flows and layout bugs. *Why it matters:* Could replace scripted mobile QA with bug reports and screenshots; you pay only for model usage, not device time.
 - [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd/tree/main) — A coding-agent skill that forces action-first, numbered, concise replies with no preamble, recaps, or closers. Installs as a Claude plugin. *Why it matters:* Cuts rambling agent output so founders can act on answers faster and spend less time parsing replies.
 - [nexu-io/openmotion](https://github.com/nexu-io/openmotion) — Open-source agentic video studio that recreates reference videos with your brand kit, rendering MP4s from editable HTML-coded shots. *Why it matters:* Could replace manual CapCut-style editing for founders making social videos, using your own agent and API keys.
+- [How to set up minimind (jingyaogong/minimind)](https://www.facebook.com/photo.php?fbid=1717081923603560&set=a.164588082186293&type=3) — Setup guide for minimind, a project for training a tiny 64M-parameter language model from scratch in about two hours. *Why it matters:* Shows a founder how to build a small language model from zero, useful for understanding training costs and fundamentals.
 
 ## Product & Validation
 
