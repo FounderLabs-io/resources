@@ -24,6 +24,7 @@ Links curated from the [Founder Labs community](https://founderlabs.io/community
 - [oMLX: Local LLM Server for Apple Silicon Macs](https://omlx.ai/) — Native macOS menu bar server for running local LLMs on Apple Silicon, with an OpenAI- and Anthropic-compatible API and SSD-persisted KV cache. *Why it matters:* Lets founders point Claude Code or Cursor at local models on their Mac, with faster time-to-first-token on long coding contexts.
 - [FlashML-org/FreeToken](https://github.com/FlashML-org/FreeToken) — Edge-native Mixture-of-Experts serving engine that runs large open-weight models on consumer GPUs, with Anthropic and OpenAI-compatible APIs. *Why it matters:* Could let founders run frontier coding-agent models locally on gaming PCs, cutting recurring API costs.
 - [vstorm-co/agenticos](https://github.com/vstorm-co/agenticos) — Self-hosted, Apache-2.0 platform for building, running and governing company AI agents with shared chat, RAG, skills, browser, MCP, budgets and approvals. *Why it matters:* A self-hosted option for teams weighing an alternative to ChatGPT Enterprise, with control over agent costs and access.
+- [experientiallabs/experiential](https://github.com/experientiallabs/experiential) — Open source OpenAI-compatible gateway that routes hosted, BYOK, and local models, with spend controls and traffic-based model routing. *Why it matters:* Could cut inference costs by learning from your traffic and recommending cheaper or better models, without markup.
 
 ## Product & Validation
 
