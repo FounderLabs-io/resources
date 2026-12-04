@@ -23,7 +23,7 @@ These aren't meant to be read cover-to-cover. Grab what you need when you need i
 
 Also, there's a list of [[Suggested Tools]] I use for all my work. 
 
-There's also a running list of [[Curated Bookmarks]]: useful links shared by the Founder Labs community.
+There's also a weekly digest of [[Curated Bookmarks]]: useful links shared by the Founder Labs community.
 
 ### The Value Isn't in the Tool - It's in the Review Process
 
