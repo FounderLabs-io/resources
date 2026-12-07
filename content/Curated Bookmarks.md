@@ -10,10 +10,12 @@ New links are collected into a weekly digest. Subscribe via [RSS](https://resour
 
 ## Latest: [Nov 30 – Dec 6, 2026 (so far)](bookmarks/2026-11-30)
 
-5 links this week, mostly AI & Agents.
+6 links this week, mostly AI & Agents.
 
 ### AI & Agents
 
+- [OpenWorker Desktop: AI agents for your daily work](https://openworker.com/) — Desktop app and harness SDK that run AI agents on daily work tasks like incident triage, meeting prep, and scheduling, with user approval before actions.\
+  *Why it matters:* Founders running lean ops could offload incident triage and reports to agents, with approval gates before anything leaves the Mac.
 - [nexu-io/openmotion](https://github.com/nexu-io/openmotion) — Open-source agentic video studio that recreates reference videos with your brand kit, rendering MP4s from editable HTML-coded shots.\
   *Why it matters:* Could replace manual CapCut-style editing for founders making social videos, using your own agent and API keys.
 - [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd/tree/main) — A coding-agent skill that forces action-first, numbered, concise replies with no preamble, recaps, or closers. Installs as a Claude plugin.\
@@ -30,7 +32,7 @@ New links are collected into a weekly digest. Subscribe via [RSS](https://resour
 
 ## Archive
 
-- [Nov 30 – Dec 6, 2026](bookmarks/2026-11-30) · 5 links · AI & Agents, Engineering
+- [Nov 30 – Dec 6, 2026](bookmarks/2026-11-30) · 6 links · AI & Agents, Engineering
 - [Nov 9–15, 2026](bookmarks/2026-11-09) · 2 links · AI & Agents
 - [Nov 2–8, 2026](bookmarks/2026-11-02) · 3 links · AI & Agents, Engineering
 - [Oct 26 – Nov 1, 2026](bookmarks/2026-10-26) · 12 links · AI & Agents, Product & Validation, Tools & Productivity
