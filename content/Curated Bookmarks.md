@@ -1,7 +1,7 @@
 ---
 title: Curated Bookmarks
 publish: true
-modified: 2026-12-03
+modified: 2026-12-06
 ---
 
 Tools and reads worth a founder's time, picked each week by [FounderLabs](https://founderlabs.io). Every entry says what the link is and why a bootstrapped founder might care.
@@ -10,7 +10,7 @@ New links are collected into a weekly digest. Subscribe via [RSS](https://resour
 
 ## Latest: [Nov 30 – Dec 6, 2026 (so far)](bookmarks/2026-11-30)
 
-4 links this week, all AI & Agents.
+5 links this week, mostly AI & Agents.
 
 ### AI & Agents
 
@@ -23,9 +23,14 @@ New links are collected into a weekly digest. Subscribe via [RSS](https://resour
 - [experientiallabs/experiential](https://github.com/experientiallabs/experiential) — Open source OpenAI-compatible gateway that routes hosted, BYOK, and local models, with spend controls and traffic-based model routing.\
   *Why it matters:* Could cut inference costs by learning from your traffic and recommending cheaper or better models, without markup.
 
+### Engineering
+
+- [Infisical/infisical](https://github.com/Infisical/infisical) — Open-source platform for managing secrets, certificates, keys, privileged access, and AI agent access in one place.\
+  *Why it matters:* Could replace separate secrets vaults and access tools for a small team, with rotation, dynamic secrets, and Terraform/Vercel syncs.
+
 ## Archive
 
-- [Nov 30 – Dec 6, 2026](bookmarks/2026-11-30) · 4 links · AI & Agents
+- [Nov 30 – Dec 6, 2026](bookmarks/2026-11-30) · 5 links · AI & Agents, Engineering
 - [Nov 9–15, 2026](bookmarks/2026-11-09) · 2 links · AI & Agents
 - [Nov 2–8, 2026](bookmarks/2026-11-02) · 3 links · AI & Agents, Engineering
 - [Oct 26 – Nov 1, 2026](bookmarks/2026-10-26) · 12 links · AI & Agents, Product & Validation, Tools & Productivity
